@@ -63,7 +63,7 @@ function buildSitemapXml() {
       const changefreq = pageKey === 'home' ? 'weekly' : 'monthly';
       const priority = pageKey === 'home' ? '1.0' : '0.6';
 
-      return `  <url>\n    <loc>${seo.pageUrl}</loc>\n    <lastmod>2026-06-14</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+      return `  <url>\n    <loc>${seo.pageUrl}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
     })
     .join('\n');
 

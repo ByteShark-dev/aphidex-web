@@ -42,9 +42,9 @@ const localizedContent = {
     },
     home: {
       seo: {
-        title: 'Aphidex | Companion app para Grounded y Grounded 2',
+        title: 'Aphidex | Guía de Grounded y mapa de Grounded 2',
         description:
-          'Consulta criaturas, debilidades, resistencias, ataques y datos utiles para Grounded y Grounded 2 desde Aphidex.',
+          'Guía no oficial de Grounded y Grounded 2: consulta criaturas, puntos débiles y equipo, y explora el mapa de Grounded 2. Para Android y iOS.',
       },
       hero: {
         eyebrow: 'COMPANION APP PARA GROUNDED Y GROUNDED 2',
@@ -124,7 +124,7 @@ const localizedContent = {
           {
             value: '800+',
             label: 'Descargas',
-            body: 'Mas de 800 descargas acumuladas en el producto publicado.',
+            body: 'Umbral público de descargas en Google Play.',
           },
           {
             value: 'Varios',
@@ -258,9 +258,9 @@ const localizedContent = {
     },
     home: {
       seo: {
-        title: 'Aphidex | Companion app for Grounded and Grounded 2',
+        title: 'Aphidex | Grounded Guide and Grounded 2 Map',
         description:
-          'Browse creatures, weaknesses, resistances, attacks and useful combat data for Grounded and Grounded 2 with Aphidex.',
+          'Unofficial companion for Grounded and Grounded 2. Look up creatures, weak points and gear, and explore the Grounded 2 map on Android and iOS.',
       },
       hero: {
         eyebrow: 'COMPANION APP FOR GROUNDED AND GROUNDED 2',
@@ -340,7 +340,7 @@ const localizedContent = {
           {
             value: '800+',
             label: 'Downloads',
-            body: 'More than 800 cumulative downloads across the published product.',
+            body: 'Public download milestone on Google Play.',
           },
           {
             value: 'Multi',
@@ -456,12 +456,12 @@ const landingRefresh = {
     "hero": {
       "eyebrow": "GUÍA NO OFICIAL · GROUNDED Y GROUNDED 2",
       "description": "Explora más. Combate mejor.",
-      "subtext": "Mapas, criaturas, equipo y recomendaciones de combate en una sola guía. Encuentra lo que necesitas sin salir de tu partida.",
-      "storeNote": "Gratis para Android y iOS · Más de 3,400 descargas en Android",
+      "subtext": "Consulta criaturas y puntos débiles de ambos juegos. En Grounded 2, explora el mapa interactivo y compara armas para tu próximo combate.",
+      "storeNote": "Descarga gratis en Android y iOS",
       "badges": [
         "Grounded 1 y 2",
         "ES / EN / RU",
-        "Versión 1.4.0 en iOS"
+        "Mapa de Grounded 2"
       ],
       "sideTitle": "Tu guía de bolsillo",
       "sideBody": "Consulta información detallada antes de tu próximo combate."
@@ -503,18 +503,18 @@ const landingRefresh = {
       ]
     },
     "metrics": {
-      "title": "Una comunidad que crece",
-      "intro": "Descargas acumuladas de Android reportadas por ByteShark y valoración pública de App Store (EE. UU.), noviembre de 2026.",
+      "title": "Aphidex en las tiendas",
+      "intro": "Cifras públicas de la tienda consultadas en diciembre de 2026. La app está disponible en español, inglés y ruso.",
       "items": [
         {
-          "value": "3,400+",
+          "value": "1,000+",
           "label": "Descargas en Android",
-          "body": "Más de 3,400 descargas acumuladas."
+          "body": "Umbral de descargas que muestra Google Play; no es el total exacto."
         },
         {
-          "value": "4.7/5",
-          "label": "App Store · EE. UU.",
-          "body": "14 valoraciones en la ficha consultada."
+          "value": "2",
+          "label": "Juegos",
+          "body": "Bestiario de Grounded y Grounded 2."
         },
         {
           "value": "3",
@@ -533,12 +533,12 @@ const landingRefresh = {
     "hero": {
       "eyebrow": "UNOFFICIAL GUIDE · GROUNDED & GROUNDED 2",
       "description": "Explore more. Fight smarter.",
-      "subtext": "Maps, creatures, gear and combat recommendations in one guide. Find what you need without interrupting your game.",
-      "storeNote": "Free on Android and iOS · 3,400+ Android downloads",
+      "subtext": "Look up creatures and weak points in both games. In Grounded 2, use the interactive map and compare weapons for your next fight.",
+      "storeNote": "Free to download on Android and iOS",
       "badges": [
         "Grounded 1 & 2",
         "ES / EN / RU",
-        "Version 1.4.0 on iOS"
+        "Grounded 2 map"
       ],
       "sideTitle": "Your pocket guide",
       "sideBody": "Check detailed information before your next encounter."
@@ -580,18 +580,18 @@ const landingRefresh = {
       ]
     },
     "metrics": {
-      "title": "A growing community",
-      "intro": "Cumulative Android downloads reported by ByteShark and public US App Store rating, November 2026.",
+      "title": "Aphidex on mobile",
+      "intro": "Public store figures checked in December 2026. The app is available in English, Spanish and Russian.",
       "items": [
         {
-          "value": "3,400+",
+          "value": "1,000+",
           "label": "Android downloads",
-          "body": "Over 3,400 cumulative downloads."
+          "body": "Download milestone displayed on Google Play, not an exact total."
         },
         {
-          "value": "4.7/5",
-          "label": "US App Store",
-          "body": "14 ratings in the storefront consulted."
+          "value": "2",
+          "label": "Games",
+          "body": "Creature guides for Grounded and Grounded 2."
         },
         {
           "value": "3",
