@@ -504,12 +504,12 @@ const landingRefresh = {
     },
     "metrics": {
       "title": "Aphidex en las tiendas",
-      "intro": "Cifras públicas de la tienda consultadas en diciembre de 2026. La app está disponible en español, inglés y ruso.",
+      "intro": "La app está disponible en español, inglés y ruso.",
       "items": [
         {
-          "value": "1,000+",
-          "label": "Descargas en Android",
-          "body": "Umbral de descargas que muestra Google Play; no es el total exacto."
+          "value": "3,000+",
+          "label": "Instalaciones en Android",
+          "body": "Instalaciones acumuladas según Google Play Console, al 1 de diciembre de 2026."
         },
         {
           "value": "2",
@@ -581,12 +581,12 @@ const landingRefresh = {
     },
     "metrics": {
       "title": "Aphidex on mobile",
-      "intro": "Public store figures checked in December 2026. The app is available in English, Spanish and Russian.",
+      "intro": "The app is available in English, Spanish and Russian.",
       "items": [
         {
-          "value": "1,000+",
-          "label": "Android downloads",
-          "body": "Download milestone displayed on Google Play, not an exact total."
+          "value": "3,000+",
+          "label": "Android installs",
+          "body": "Cumulative installs reported by Google Play Console as of December 1, 2026."
         },
         {
           "value": "2",
