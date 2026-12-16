@@ -3,7 +3,7 @@
 This repository contains only the public Aphidex website. The Flutter application lives in [ByteShark-dev/aphidex](https://github.com/ByteShark-dev/aphidex).
 
 - Temporary public URL: `https://byteshark-dev.github.io/aphidex-web/`
-- Planned custom domain: `https://aphidex.byteshark.dev/`
+- Planned custom domain: `https://aphidex.byteshark.app/`
 
 ## Stack
 
@@ -37,7 +37,7 @@ Pushing `main` runs `.github/workflows/deploy-pages.yml`, builds `dist/`, and pu
 
 ## Central URL configuration
 
-`src/config/site.js` is the single source for `siteConfig.seo.siteUrl`. Canonical URLs, Open Graph, Twitter cards, JSON-LD, `robots.txt`, and `sitemap.xml` derive from it during the build. To move to the planned custom domain, update that value only.
+`src/config/site.js` is the single source for `siteConfig.seo.siteUrl`. Canonical URLs, Open Graph, Twitter cards, JSON-LD, `robots.txt`, and `sitemap.xml` derive from it during the build. For a domain migration, configure the custom domain in Settings → Pages and point a DNS-only CNAME for `aphidex` to `byteshark-dev.github.io`. Since deployment uses GitHub Actions, a repository CNAME file does not configure the Pages domain. Verify DNS and HTTPS before merging the canonical URL change; preserve the existing `https://byteshark.app/aphidex/` routes and coordinate redirects separately.
 
 ## Project structure
 

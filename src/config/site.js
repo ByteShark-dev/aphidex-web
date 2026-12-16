@@ -2,7 +2,7 @@ export const defaultLocale = 'es';
 export const supportedLocales = ['es', 'en'];
 
 // Change this single value when the site moves to its custom domain.
-const publicSiteUrl = 'https://byteshark.app/aphidex/';
+const publicSiteUrl = 'https://aphidex.byteshark.app/';
 
 const screenshotFiles = [
   'IMG_20260428_231511.jpg',
