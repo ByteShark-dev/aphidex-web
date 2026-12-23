@@ -2,8 +2,8 @@
 
 This repository contains only the public Aphidex website. The Flutter application lives in [ByteShark-dev/aphidex](https://github.com/ByteShark-dev/aphidex).
 
-- Temporary public URL: `https://byteshark-dev.github.io/aphidex-web/`
-- Planned custom domain: `https://aphidex.byteshark.dev/`
+- Official URL: `https://aphidex.byteshark.app/`
+- Legacy URLs are retained for existing links.
 
 ## Stack
 
@@ -37,7 +37,7 @@ Pushing `main` runs `.github/workflows/deploy-pages.yml`, builds `dist/`, and pu
 
 ## Central URL configuration
 
-`src/config/site.js` is the single source for `siteConfig.seo.siteUrl`. Canonical URLs, Open Graph, Twitter cards, JSON-LD, `robots.txt`, and `sitemap.xml` derive from it during the build. To move to the planned custom domain, update that value only.
+`src/config/site.js` is the single source for `siteConfig.seo.siteUrl`. Canonical URLs, Open Graph, Twitter cards, JSON-LD, `robots.txt`, and `sitemap.xml` derive from it during the build. The canonical product domain is `https://aphidex.byteshark.app/`.
 
 ## Project structure
 
