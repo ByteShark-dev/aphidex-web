@@ -747,11 +747,14 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
   const { brand, links, seo } = content;
   const organization = {
     '@type': 'Organization',
+    '@id': `${brand.parentUrl}#organization`,
     name: brand.owner,
     url: brand.parentUrl,
   };
   const website = {
     '@type': 'WebSite',
+    '@id': `${siteConfig.seo.siteUrl}#website`,
+    publisher: { '@id': organization['@id'] },
     name: brand.name,
     url: siteConfig.seo.siteUrl,
     inLanguage: activeLocale,
@@ -759,6 +762,8 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
   };
   const webPage = {
     '@type': 'WebPage',
+    '@id': `${seo.pageUrl}#webpage`,
+    ...(pageKey === 'home' ? { mainEntity: { '@id': `${siteConfig.seo.siteUrl}#application` } } : {}),
     name: seo.title,
     url: seo.pageUrl,
     description: seo.description,
@@ -785,6 +790,7 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
       webPage,
       {
         '@type': 'SoftwareApplication',
+        '@id': `${siteConfig.seo.siteUrl}#application`,
         name: brand.name,
         operatingSystem: 'Android, iOS',
         applicationCategory: 'GameApplication',
@@ -792,14 +798,8 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
         downloadUrl: links.googlePlay,
         image: new URL(content.assets.ogImage, seo.pageUrl).toString(),
         sameAs: [links.googlePlay, links.appStore],
-        author: {
-          '@type': 'Organization',
-          name: brand.owner,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: brand.owner,
-        },
+        author: { '@id': organization['@id'] },
+        publisher: { '@id': organization['@id'] },
         description: localizedContent[activeLocale].home.seo.description,
         inLanguage: ['es', 'en', 'ru'],
         offers: {
