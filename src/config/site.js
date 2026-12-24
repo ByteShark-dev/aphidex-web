@@ -665,18 +665,18 @@ export const siteConfig = {
   },
   seo: {
     siteUrl: publicSiteUrl,
-    defaultOgImagePath: 'assets/images/project-aphidex.webp',
+    defaultOgImagePath: 'assets/images/aphidex-social.jpg',
     pages: {
       home: {
         path: '',
-        ogImagePath: 'assets/images/project-aphidex.webp',
-        twitterCard: 'summary_large_image',
+        ogImagePath: 'assets/images/aphidex-social.jpg',
+        twitterCard: 'summary',
         ogType: 'website',
       },
       privacy: {
         path: 'privacy/',
-        ogImagePath: 'assets/images/project-aphidex.webp',
-        twitterCard: 'summary_large_image',
+        ogImagePath: 'assets/images/aphidex-social.jpg',
+        twitterCard: 'summary',
         ogType: 'article',
       },
     },
@@ -796,7 +796,7 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
         applicationCategory: 'GameApplication',
         url: seo.pageUrl,
         downloadUrl: links.googlePlay,
-        image: new URL(content.assets.ogImage, seo.pageUrl).toString(),
+        image: new URL(seo.ogImagePath, seo.siteUrl).toString(),
         sameAs: [links.googlePlay, links.appStore],
         author: { '@id': organization['@id'] },
         publisher: { '@id': organization['@id'] },
