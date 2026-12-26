@@ -63,3 +63,9 @@ The following values are intentionally easy to edit from `src/config/site.js`:
 
 - The project uses relative paths so it works at the repository root, `/privacy/`, and under the GitHub Pages project path.
 - Review the privacy copy before using it as a final store policy if the app data flows change.
+
+## Ayuda técnica y apoyo
+
+Las rutas estáticas `/soporte/` y `/apoyo/` ofrecen ayuda técnica y apoyo comunitario voluntario, respectivamente. La primera enlaza a incidencias, repositorio y correo. La segunda incluye el enlace a Ko-fi y los canales técnicos. La configuración de pagos se administra fuera del sitio.
+
+Ejecuta `npm test` para compilar y comprobar las rutas, las traducciones y los metadatos. La publicación y la actualización del sitio corporativo requieren la revisión del propietario.

@@ -1,6 +1,6 @@
 function getNavigationHref(item, content) {
-  if (item.page === 'privacy') {
-    return content.paths.privacyHref;
+  if (item.page) {
+    return content.paths[`${item.page}Href`];
   }
 
   return content.paths.sectionHrefs[item.section];
@@ -134,7 +134,7 @@ export function renderFooter(content) {
         <p class="max-w-md text-sm uppercase tracking-[0.18em] text-on-surface/55 text-wrap-anywhere">
           ${content.footer.copyright} ${content.footer.tagline}
         </p>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-3 font-label text-sm uppercase tracking-[0.18em] sm:flex sm:flex-wrap">
+        <div class="flex min-w-0 flex-wrap gap-x-6 gap-y-3 font-label text-sm uppercase tracking-[0.18em]">
           <a class="text-on-surface/58 transition hover:text-primary-container" href="${content.links.byteSharkHome}" target="_blank" rel="noreferrer">
             ${content.footer.links.byteShark}
           </a>

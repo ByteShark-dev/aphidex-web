@@ -11,11 +11,14 @@ import {
 } from './src/config/site.js';
 import { renderLandingPage } from './src/components/LandingPage.js';
 import { renderPrivacyPage } from './src/components/PrivacyPage.js';
+import { renderSupportPage } from './src/components/SupportPage.js';
 
 function getPageKeyFromContext(context) {
   const filename = context?.filename?.replaceAll('\\', '/');
   const path = context?.path?.replaceAll('\\', '/');
 
+  if (filename?.endsWith('/soporte/index.html') || path?.includes('/soporte/')) return 'support';
+  if (filename?.endsWith('/apoyo/index.html') || path?.includes('/apoyo/')) return 'help';
   if (filename?.endsWith('/privacy/index.html') || path?.includes('/privacy/')) {
     return 'privacy';
   }
@@ -48,6 +51,7 @@ function renderStaticPage(pageKey) {
   const locale = getStaticLocale(pageKey);
   const content = getPageContent(pageKey, locale);
 
+  if (pageKey === 'support' || pageKey === 'help') return renderSupportPage(content);
   return pageKey === 'privacy' ? renderPrivacyPage(content) : renderLandingPage(content);
 }
 
@@ -56,7 +60,7 @@ function buildRobotsTxt() {
 }
 
 function buildSitemapXml() {
-  const pages = ['home', 'privacy'];
+  const pages = ['home', 'privacy', 'support', 'help'];
   const urls = pages
     .map((pageKey) => {
       const seo = getPageSeo(pageKey, getStaticLocale(pageKey));
@@ -77,6 +81,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
+        support: resolve(__dirname, 'soporte/index.html'),
+        help: resolve(__dirname, 'apoyo/index.html'),
       },
     },
   },

@@ -1,3 +1,4 @@
+import { supportCopy } from './support-copy.js';
 export const defaultLocale = 'es';
 export const supportedLocales = ['es', 'en'];
 
@@ -38,6 +39,8 @@ const localizedContent = {
       localeLabels: {
         es: 'ES',
         en: 'EN',
+        ru: 'RU',
+        'pt-BR': 'PT',
       },
     },
     home: {
@@ -254,6 +257,8 @@ const localizedContent = {
       localeLabels: {
         es: 'ES',
         en: 'EN',
+        ru: 'RU',
+        'pt-BR': 'PT',
       },
     },
     home: {
@@ -626,7 +631,9 @@ function buildPaths(pageKey) {
 
   return {
     homeHref: isHome ? '#home' : '../',
-    privacyHref: isHome ? './privacy/' : './',
+    privacyHref: isHome ? './privacy/' : pageKey === 'privacy' ? './' : '../privacy/',
+    supportHref: isHome ? './soporte/' : '../soporte/',
+    helpHref: isHome ? './apoyo/' : '../apoyo/',
     downloadHref: `${sectionPrefix}downloads`,
     sectionHrefs: {
       features: `${sectionPrefix}features`,
@@ -673,6 +680,8 @@ export const siteConfig = {
         twitterCard: 'summary',
         ogType: 'website',
       },
+      support: { path: 'soporte/', ogImagePath: 'assets/images/aphidex-social.jpg', twitterCard: 'summary', ogType: 'website' },
+      help: { path: 'apoyo/', ogImagePath: 'assets/images/aphidex-social.jpg', twitterCard: 'summary', ogType: 'website' },
       privacy: {
         path: 'privacy/',
         ogImagePath: 'assets/images/aphidex-social.jpg',
@@ -687,6 +696,9 @@ export const siteConfig = {
     byteSharkHome: 'https://byteshark.app/',
     email: 'mailto:soporte@byteshark.app',
     emailAddress: 'soporte@byteshark.app',
+    issues: 'https://github.com/ByteShark-dev/aphidex/issues',
+    repository: 'https://github.com/ByteShark-dev/aphidex',
+    kofi: 'https://ko-fi.com/bytesharkdev',
   },
   socialLinks: [
     'https://byteshark.app/',
@@ -699,9 +711,12 @@ export const siteConfig = {
 const staticLocaleByPage = {
   home: 'es',
   privacy: 'es',
+  support: 'es',
+  help: 'es',
 };
 
-function getActiveLocale(locale) {
+function getActiveLocale(locale, pageKey) {
+  if (pageKey === 'support' || pageKey === 'help') return supportCopy[locale] ? locale : defaultLocale;
   return localizedContent[locale] ? locale : defaultLocale;
 }
 
@@ -727,8 +742,9 @@ export function getStaticLocale(pageKey) {
 }
 
 export function getPageSeo(pageKey, locale = defaultLocale) {
-  const activeLocale = getActiveLocale(locale);
-  const pageCopy = localizedContent[activeLocale][pageKey];
+  const activeLocale = getActiveLocale(locale, pageKey);
+  const pageCopy = (pageKey === 'support' || pageKey === 'help')
+    ? supportCopy[activeLocale][pageKey] : localizedContent[activeLocale][pageKey];
   const pageSeo = siteConfig.seo.pages[pageKey];
   const pageUrl = new URL(pageSeo.path, siteConfig.seo.siteUrl).toString();
 
@@ -742,7 +758,7 @@ export function getPageSeo(pageKey, locale = defaultLocale) {
 }
 
 export function getPageStructuredData(pageKey, locale = defaultLocale) {
-  const activeLocale = getActiveLocale(locale);
+  const activeLocale = getActiveLocale(locale, pageKey);
   const content = getPageContent(pageKey, activeLocale);
   const { brand, links, seo } = content;
   const organization = {
@@ -758,7 +774,7 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
     name: brand.name,
     url: siteConfig.seo.siteUrl,
     inLanguage: activeLocale,
-    description: localizedContent[activeLocale].home.seo.description,
+    description: (localizedContent[activeLocale] ?? localizedContent.en).home.seo.description,
   };
   const webPage = {
     '@type': 'WebPage',
@@ -800,7 +816,7 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
         sameAs: [links.googlePlay, links.appStore],
         author: { '@id': organization['@id'] },
         publisher: { '@id': organization['@id'] },
-        description: localizedContent[activeLocale].home.seo.description,
+        description: (localizedContent[activeLocale] ?? localizedContent.en).home.seo.description,
         inLanguage: ['es', 'en', 'ru'],
         offers: {
           '@type': 'Offer',
@@ -813,8 +829,17 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
 }
 
 export function getPageContent(pageKey, locale = defaultLocale) {
-  const activeLocale = getActiveLocale(locale);
-  const copy = localizedContent[activeLocale];
+  const activeLocale = getActiveLocale(locale, pageKey);
+  const isSupportPage = pageKey === 'support' || pageKey === 'help';
+  const base = localizedContent[activeLocale] ?? localizedContent.en;
+  const copy = isSupportPage ? { ...base, [pageKey]: supportCopy[activeLocale][pageKey] } : base;
+  const labels = supportCopy[activeLocale]?.labels ?? supportCopy.es.labels;
+  const navigation = [
+    ...base.navigation.map((item, i) => isSupportPage
+      ? { ...item, label: supportCopy[activeLocale].nav[i] } : item),
+    { label: labels[1], page: 'support' },
+    ...(pageKey === 'support' ? [] : [{ label: labels[0], page: 'help' }]),
+  ];
   const paths = buildPaths(pageKey);
   const assets = buildAssets(pageKey);
 
@@ -825,12 +850,18 @@ export function getPageContent(pageKey, locale = defaultLocale) {
       slogan: copy.footer.tagline,
     },
     locale: activeLocale,
-    navigation: copy.navigation,
+    navigation,
+    supportedLocales: isSupportPage ? Object.keys(supportCopy) : supportedLocales,
     footer: {
       copyright: `Copyright ${siteConfig.year} ByteShark.`,
       ...copy.footer,
+      ...(isSupportPage && supportCopy[activeLocale].footer ? {
+        tagline: supportCopy[activeLocale].footer.tagline,
+        links: { ...copy.footer.links, privacy: supportCopy[activeLocale].footer.privacy },
+      } : {}),
     },
-    ui: copy.ui,
+    ui: { ...copy.ui, ...(isSupportPage ? supportCopy[activeLocale].ui : {}),
+      localeLabels: { ...copy.ui.localeLabels, ru: 'RU', 'pt-BR': 'PT' } },
     links: {
       ...siteConfig.links,
     },
