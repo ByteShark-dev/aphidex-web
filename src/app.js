@@ -13,7 +13,9 @@ let navbarScrollBound = false;
 function getInitialLocale() {
   try {
     const savedLocale = window.localStorage.getItem(languageStorageKey);
-    return supportedLocales.includes(savedLocale) ? savedLocale : defaultLocale;
+    const locales = ['support', 'help'].includes(document.body.dataset.pageKey)
+      ? [...supportedLocales, 'ru', 'pt-BR'] : supportedLocales;
+    return locales.includes(savedLocale) ? savedLocale : defaultLocale;
   } catch {
     return defaultLocale;
   }
@@ -24,7 +26,7 @@ function syncSeo(pageKey, content) {
   document.documentElement.lang = content.locale;
 
   const absoluteOgImage = new URL(content.seo.ogImagePath, content.seo.siteUrl).toString();
-  const ogLocale = content.locale === 'es' ? 'es_MX' : 'en_US';
+  const ogLocale = ({ es: 'es_MX', en: 'en_US', ru: 'ru_RU', 'pt-BR': 'pt_BR' })[content.locale];
   const metaSelectors = [
     ['meta[name="description"]', content.seo.description, 'content'],
     ['meta[name="author"]', content.brand.owner, 'content'],
@@ -88,7 +90,9 @@ function initLocaleToggle(mount) {
     button.addEventListener('click', () => {
       const nextLocale = button.getAttribute('data-locale-target');
 
-      if (!supportedLocales.includes(nextLocale)) {
+      const locales = ['support', 'help'].includes(document.body.dataset.pageKey)
+        ? [...supportedLocales, 'ru', 'pt-BR'] : supportedLocales;
+      if (!locales.includes(nextLocale)) {
         return;
       }
 
@@ -99,6 +103,9 @@ function initLocaleToggle(mount) {
       }
 
       mount(nextLocale);
+      // Re-rendering replaces the focused button. Restore keyboard focus.
+      document.querySelector('[data-nav-toggle]')?.click();
+      document.querySelector(`[data-locale-target="${nextLocale}"]`)?.focus();
     });
   });
 }
