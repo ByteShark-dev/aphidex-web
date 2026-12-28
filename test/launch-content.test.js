@@ -27,7 +27,12 @@ test('product pages have localized static content, canonical URLs and structured
     assert.ok(html.includes('property="og:description"'));
     assert.ok(html.includes('id="faq"'));
     assert.ok(html.includes('1.5.1'));
-    assert.ok(html.includes('1.4.0'));
+    assert.doesNotMatch(html, /1\.4\.0|pending review|remains in review|pendiente de revisión|sigue en revisión|ожидает проверки|aguarda revisão/i);
+    const storeAnswer = content.page.faq.items.at(-1)[1];
+    for (const text of ['1.5.1', 'Google Play', 'App Store']) {
+      assert.ok(storeAnswer.includes(text));
+      assert.ok(content.page.update.body.includes(text));
+    }
     assert.doesNotMatch(html, /%PAGE_|%STRUCTURED_DATA%|%ALTERNATE_LINKS%/);
     assert.doesNotMatch(html, /scanner|escáner/i);
     const json = JSON.parse(html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

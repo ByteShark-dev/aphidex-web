@@ -285,7 +285,7 @@ function renderCommunity(content) {
     <section id="reviews" class="scroll-mt-28 py-16 sm:py-20">
       <div class="section-shell">
         <div class="release-note">
-          <span class="eyebrow">1.5.1 · Android</span>
+          <span class="eyebrow">1.5.1 · Android / iOS</span>
           <h2 class="section-title">${update.title}</h2>
           <p class="section-copy mt-4">${update.body}</p>
         </div>
