@@ -1,6 +1,7 @@
 import { supportCopy } from './support-copy.js';
+import { launchCopy } from './launch-copy.js';
 export const defaultLocale = 'es';
-export const supportedLocales = ['es', 'en'];
+export const supportedLocales = ['es', 'en', 'ru', 'pt-BR'];
 
 // Change this single value when the site moves to its custom domain.
 const publicSiteUrl = 'https://aphidex.byteshark.app/';
@@ -456,184 +457,85 @@ const communityReviews = [
   { quote: 'I love how it shows the creature weaknesses.', author: 'Grounded Two nerd', store: 'App Store · US', url: 'https://apps.apple.com/us/app/aphidex-grounded-2-guide/id6766727089' },
   { quote: 'it 100% helps you where to attack at & what to use', author: 'ToniestBulb1651', store: 'App Store · US', url: 'https://apps.apple.com/us/app/aphidex-grounded-2-guide/id6766727089' },
 ];
-const landingRefresh = {
-  "es": {
-    "hero": {
-      "eyebrow": "GUÍA NO OFICIAL · GROUNDED Y GROUNDED 2",
-      "description": "Explora más. Combate mejor.",
-      "subtext": "Consulta criaturas y puntos débiles de ambos juegos. En Grounded 2, explora el mapa interactivo y compara armas para tu próximo combate.",
-      "storeNote": "Descarga gratis en Android y iOS",
-      "badges": [
-        "Grounded 1 y 2",
-        "ES / EN / RU",
-        "Mapa de Grounded 2"
-      ],
-      "sideTitle": "Tu guía de bolsillo",
-      "sideBody": "Consulta información detallada antes de tu próximo combate."
-    },
-    "features": {
-      "title": "Todo lo que necesitas para sobrevivir",
-      "intro": "De la exploración a la preparación de cada combate, con herramientas diseñadas para consultar rápidamente.",
-      "items": [
-        [
-          "map",
-          "Mapa interactivo",
-          "Explora Surface y Abyss en Grounded 2 y localiza criaturas, equipo y puntos de interés."
-        ],
-        [
-          "pest_control",
-          "Bestiario",
-          "Consulta ataques, puntos débiles, resistencias, inmunidades, botín y condiciones de aparición."
-        ],
-        [
-          "swords",
-          "Recomendador de armas",
-          "En Grounded 2, compara armas considerando daño, debilidades, munición y mejoras elementales."
-        ],
-        [
-          "shield",
-          "Biblioteca de equipo",
-          "Armas, armaduras, amuletos, flechas, efectos, materiales y métodos de obtención."
-        ],
-        [
-          "security",
-          "Defensas y eventos",
-          "Prepara las defensas MIX.R e Ice Sickles con rondas, enemigos y recompensas."
-        ],
-        [
-          "emoji_events",
-          "Progreso personal",
-          "Registra tarjetas doradas, favoritos y eliminaciones, y comparte tu perfil."
-        ]
-      ]
-    },
-    "metrics": {
-      "title": "Aphidex en las tiendas",
-      "intro": "La app está disponible en español, inglés y ruso.",
-      "items": [
-        {
-          "value": "3,000+",
-          "label": "Instalaciones en Android",
-          "body": "Instalaciones acumuladas según Google Play Console, al 1 de diciembre de 2026."
-        },
-        {
-          "value": "2",
-          "label": "Juegos",
-          "body": "Bestiario de Grounded y Grounded 2."
-        },
-        {
-          "value": "3",
-          "label": "Idiomas",
-          "body": "Español, inglés y ruso en la app."
-        }
-      ]
-    },
-    "reviewTitle": "Lo que dicen los jugadores",
-    "reviewIntro": "Extractos de reseñas públicas en su idioma original.",
-    "screenshotsIntro": "Una vista de la interfaz de Aphidex y sus fichas de consulta.",
-    "updateTitle": "Novedades de Aphidex 1.4.0",
-    "updateBody": "La versión publicada en App Store incorpora contenido de Grounded 2 Release 0.6: Skritch, termitas, nuevos jefes y variantes, recomendaciones de armas y un códice de efectos ampliado."
-  },
-  "en": {
-    "hero": {
-      "eyebrow": "UNOFFICIAL GUIDE · GROUNDED & GROUNDED 2",
-      "description": "Explore more. Fight smarter.",
-      "subtext": "Look up creatures and weak points in both games. In Grounded 2, use the interactive map and compare weapons for your next fight.",
-      "storeNote": "Free to download on Android and iOS",
-      "badges": [
-        "Grounded 1 & 2",
-        "ES / EN / RU",
-        "Grounded 2 map"
-      ],
-      "sideTitle": "Your pocket guide",
-      "sideBody": "Check detailed information before your next encounter."
-    },
-    "features": {
-      "title": "Everything you need to survive",
-      "intro": "From exploring the world to preparing for combat, with tools designed for quick reference.",
-      "items": [
-        [
-          "map",
-          "Interactive map",
-          "Explore Grounded 2 Surface and Abyss and locate creatures, gear and points of interest."
-        ],
-        [
-          "pest_control",
-          "Creature guide",
-          "Browse attacks, weak points, resistances, immunities, loot and spawn conditions."
-        ],
-        [
-          "swords",
-          "Weapon recommendations",
-          "Compare Grounded 2 weapons using damage, weaknesses, ammunition and elemental upgrades."
-        ],
-        [
-          "shield",
-          "Gear library",
-          "Weapons, armor, trinkets, arrows, effects, materials and acquisition details."
-        ],
-        [
-          "security",
-          "Defenses and events",
-          "Prepare for MIX.R and Ice Sickles with waves, enemies and rewards."
-        ],
-        [
-          "emoji_events",
-          "Player progress",
-          "Track gold cards, favorites and kills, and share your profile."
-        ]
-      ]
-    },
-    "metrics": {
-      "title": "Aphidex on mobile",
-      "intro": "The app is available in English, Spanish and Russian.",
-      "items": [
-        {
-          "value": "3,000+",
-          "label": "Android installs",
-          "body": "Cumulative installs reported by Google Play Console as of December 1, 2026."
-        },
-        {
-          "value": "2",
-          "label": "Games",
-          "body": "Creature guides for Grounded and Grounded 2."
-        },
-        {
-          "value": "3",
-          "label": "Languages",
-          "body": "Spanish, English and Russian in the app."
-        }
-      ]
-    },
-    "reviewTitle": "What players say",
-    "reviewIntro": "Excerpts from public reviews in their original language.",
-    "screenshotsIntro": "A look at Aphidex and its reference screens.",
-    "updateTitle": "What's new in Aphidex 1.4.0",
-    "updateBody": "The App Store release includes Grounded 2 Release 0.6 content: Skritch, termites, new bosses and variants, weapon recommendations and an expanded effects codex."
-  }
-};
-for (const locale of supportedLocales) {
-  const home = localizedContent[locale].home;
-  const refresh = landingRefresh[locale];
-  Object.assign(home.hero, refresh.hero);
-  home.features = { ...refresh.features, items: refresh.features.items.map(([icon,title,body]) => ({icon,title,body})) };
-  home.metrics = refresh.metrics;
-  home.screenshots.intro = refresh.screenshotsIntro;
-  home.community = { title: refresh.reviewTitle, intro: refresh.reviewIntro, items: communityReviews };
-  home.update = { title: refresh.updateTitle, body: refresh.updateBody };
-  home.seo.description = refresh.hero.subtext;
+for (const locale of ['es', 'en']) {
+  localizedContent[locale].home.community = { items: communityReviews };
 }
 
-function buildPaths(pageKey) {
+// Only the product home is updated here. Privacy and support retain their
+// existing copy and routes.
+for (const locale of supportedLocales) {
+  const copy = launchCopy[locale];
+  const base = localizedContent[locale] ?? structuredClone(localizedContent.en);
+  localizedContent[locale] = base;
+  const home = base.home;
+  home.seo = { ...home.seo, title: copy.seo[0], description: copy.seo[1] };
+  const [eyebrow, description, subtext, storeNote, sideTitle, sideBody] = copy.hero;
+  Object.assign(home.hero, {
+    eyebrow, description, subtext, storeNote, sideTitle, sideBody,
+    badges: ['Grounded 1 & 2', 'ES / EN / RU / PT-BR'],
+  });
+  const [title, intro, items] = copy.features;
+  home.features = { title, intro, items: items.map(([icon, title, body]) => ({ icon, title, body })) };
+  home.languages = {
+    title: copy.languages[0], intro: copy.languages[1],
+    items: copy.languages[2].map(label => ({ label })),
+  };
+  const [platformTitle, platformIntro, android, ios, compatibilityTitle, compatibilityBody] = copy.platform;
+  home.platforms = {
+    title: platformTitle, intro: platformIntro, compatibilityTitle, compatibilityBody,
+    items: [{ icon: 'android', title: 'Android', body: android }, { icon: 'phone_iphone', title: 'iOS', body: ios }],
+  };
+  home.screenshots = {
+    title: copy.screenshots[0], intro: copy.screenshots[1],
+    items: copy.screenshots.slice(2).map(caption => ({ alt: caption, caption })),
+  };
+  home.legal = { title: copy.legal[0], body: copy.legal[1] };
+  home.update = { title: copy.update[0], body: copy.update[1] };
+  home.faq = { title: copy.faq[0], items: copy.faq[1] };
+  const reviewLabels = {
+    es: ['Lo que dicen los jugadores', 'Extractos de reseñas públicas en su idioma original.'],
+    en: ['What players say', 'Excerpts from public reviews in their original language.'],
+    ru: ['Отзывы игроков', 'Фрагменты публичных отзывов на языке оригинала.'],
+    'pt-BR': ['O que dizem os jogadores', 'Trechos de avaliações públicas no idioma original.'],
+  };
+  home.community = { ...home.community, title: reviewLabels[locale][0], intro: reviewLabels[locale][1] };
+  const storeLabels = {
+    es: ['Descargar en Google Play', 'Descargar en App Store'],
+    en: ['Download on Google Play', 'Download on the App Store'],
+    ru: ['Скачать в Google Play', 'Скачать в App Store'],
+    'pt-BR': ['Baixar no Google Play', 'Baixar na App Store'],
+  };
+  [home.hero.primaryCta, home.hero.secondaryCta] = storeLabels[locale];
+  const [metricTitle, metricIntro, installs, installsBody, games, gamesBody, languages, languagesBody] = copy.metrics;
+  home.metrics = {
+    title: metricTitle, intro: metricIntro,
+    items: [
+      { value: '3,000+', label: installs, body: installsBody },
+      { value: '2', label: games, body: gamesBody },
+      { value: '4', label: languages, body: languagesBody },
+    ],
+  };
+}
+
+export function homeUrl(locale = defaultLocale) {
+  const segment = ({ es: '', en: 'en/', ru: 'ru/', 'pt-BR': 'pt-br/' })[locale] ?? '';
+  return new URL(segment, publicSiteUrl).toString();
+}
+
+function buildPaths(pageKey, locale = defaultLocale) {
   const isHome = pageKey === 'home';
+  const localizedHome = isHome && locale !== defaultLocale;
   const sectionPrefix = isHome ? '#' : '../#';
-  const rootPrefix = isHome ? './' : '../';
+  const rootPrefix = isHome && !localizedHome ? './' : '../';
 
   return {
     homeHref: isHome ? '#home' : '../',
-    privacyHref: isHome ? './privacy/' : pageKey === 'privacy' ? './' : '../privacy/',
-    supportHref: isHome ? './soporte/' : '../soporte/',
-    helpHref: isHome ? './apoyo/' : '../apoyo/',
+    privacyHref: pageKey === 'privacy' ? './' : `${rootPrefix}privacy/`,
+    supportHref: `${rootPrefix}soporte/`,
+    helpHref: `${rootPrefix}apoyo/`,
+    localeHrefs: Object.fromEntries(supportedLocales.map(key => [
+      key, `${rootPrefix}${({ es: '', en: 'en/', ru: 'ru/', 'pt-BR': 'pt-br/' })[key]}`,
+    ])),
     downloadHref: `${sectionPrefix}downloads`,
     sectionHrefs: {
       features: `${sectionPrefix}features`,
@@ -647,8 +549,8 @@ function buildPaths(pageKey) {
   };
 }
 
-function buildAssets(pageKey) {
-  const { assetBase } = buildPaths(pageKey);
+function buildAssets(pageKey, locale) {
+  const { assetBase } = buildPaths(pageKey, locale);
 
   return {
     logoIcon: `${assetBase}/images/Aphidex_logo.webp`,
@@ -717,6 +619,7 @@ const staticLocaleByPage = {
 
 function getActiveLocale(locale, pageKey) {
   if (pageKey === 'support' || pageKey === 'help') return supportCopy[locale] ? locale : defaultLocale;
+  if (pageKey === 'privacy' && !['es', 'en'].includes(locale)) return defaultLocale;
   return localizedContent[locale] ? locale : defaultLocale;
 }
 
@@ -746,7 +649,8 @@ export function getPageSeo(pageKey, locale = defaultLocale) {
   const pageCopy = (pageKey === 'support' || pageKey === 'help')
     ? supportCopy[activeLocale][pageKey] : localizedContent[activeLocale][pageKey];
   const pageSeo = siteConfig.seo.pages[pageKey];
-  const pageUrl = new URL(pageSeo.path, siteConfig.seo.siteUrl).toString();
+  const pageUrl = pageKey === 'home' ? homeUrl(activeLocale)
+    : new URL(pageSeo.path, siteConfig.seo.siteUrl).toString();
 
   return {
     ...pageSeo,
@@ -774,7 +678,10 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
     name: brand.name,
     url: siteConfig.seo.siteUrl,
     inLanguage: activeLocale,
-    description: (localizedContent[activeLocale] ?? localizedContent.en).home.seo.description,
+    description: pageKey === 'home' ? localizedContent[activeLocale].home.seo.description
+      : activeLocale === 'es'
+        ? 'Consulta criaturas y puntos débiles de ambos juegos. En Grounded 2, explora el mapa interactivo y compara armas para tu próximo combate.'
+        : 'Look up creatures and weak points in both games. In Grounded 2, use the interactive map and compare weapons for your next fight.',
   };
   const webPage = {
     '@type': 'WebPage',
@@ -817,12 +724,22 @@ export function getPageStructuredData(pageKey, locale = defaultLocale) {
         author: { '@id': organization['@id'] },
         publisher: { '@id': organization['@id'] },
         description: (localizedContent[activeLocale] ?? localizedContent.en).home.seo.description,
-        inLanguage: ['es', 'en', 'ru'],
+        inLanguage: supportedLocales,
+        featureList: content.page.features.items.map(item => item.title),
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
         },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${seo.pageUrl}#faq`,
+        inLanguage: activeLocale,
+        mainEntity: content.page.faq.items.map(([name, answer]) => ({
+          '@type': 'Question', name,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
       },
     ],
   };
@@ -833,15 +750,18 @@ export function getPageContent(pageKey, locale = defaultLocale) {
   const isSupportPage = pageKey === 'support' || pageKey === 'help';
   const base = localizedContent[activeLocale] ?? localizedContent.en;
   const copy = isSupportPage ? { ...base, [pageKey]: supportCopy[activeLocale][pageKey] } : base;
+  const launch = pageKey === 'home' ? launchCopy[activeLocale] : null;
+  const launchUi = launch?.ui;
   const labels = supportCopy[activeLocale]?.labels ?? supportCopy.es.labels;
   const navigation = [
-    ...base.navigation.map((item, i) => isSupportPage
-      ? { ...item, label: supportCopy[activeLocale].nav[i] } : item),
+    ...base.navigation.map((item, i) => launch
+      ? { ...item, label: launch.nav[i] }
+      : isSupportPage ? { ...item, label: supportCopy[activeLocale].nav[i] } : item),
     { label: labels[1], page: 'support' },
     ...(pageKey === 'support' ? [] : [{ label: labels[0], page: 'help' }]),
   ];
-  const paths = buildPaths(pageKey);
-  const assets = buildAssets(pageKey);
+  const paths = buildPaths(pageKey, activeLocale);
+  const assets = buildAssets(pageKey, activeLocale);
 
   return {
     ...siteConfig,
@@ -851,16 +771,20 @@ export function getPageContent(pageKey, locale = defaultLocale) {
     },
     locale: activeLocale,
     navigation,
-    supportedLocales: isSupportPage ? Object.keys(supportCopy) : supportedLocales,
+    supportedLocales: isSupportPage ? Object.keys(supportCopy) : pageKey === 'privacy' ? ['es', 'en'] : supportedLocales,
     footer: {
       copyright: `Copyright ${siteConfig.year} ByteShark.`,
       ...copy.footer,
+      ...(launch ? { tagline: launch.footer[0], links: { ...copy.footer.links, privacy: launch.footer[1] } } : {}),
       ...(isSupportPage && supportCopy[activeLocale].footer ? {
         tagline: supportCopy[activeLocale].footer.tagline,
         links: { ...copy.footer.links, privacy: supportCopy[activeLocale].footer.privacy },
       } : {}),
     },
-    ui: { ...copy.ui, ...(isSupportPage ? supportCopy[activeLocale].ui : {}),
+    ui: { ...copy.ui, ...(launchUi ? {
+      skipToContent: launchUi[0], homeAria: launchUi[1], languageLabel: launchUi[2],
+      menuLabel: launchUi[3], closeMenuLabel: launchUi[4], menuPanelTitle: launchUi[5], mobileHeaderCta: launchUi[6],
+    } : {}), ...(isSupportPage ? supportCopy[activeLocale].ui : {}),
       localeLabels: { ...copy.ui.localeLabels, ru: 'RU', 'pt-BR': 'PT' } },
     links: {
       ...siteConfig.links,

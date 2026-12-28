@@ -10,11 +10,14 @@ import {
 const languageStorageKey = 'aphidex-locale';
 let navbarScrollBound = false;
 
-function getInitialLocale() {
+function getInitialLocale(pageKey) {
+  // Product pages have a crawlable, language-specific URL.
+  if (pageKey === 'home') {
+    return supportedLocales.includes(document.documentElement.lang) ? document.documentElement.lang : defaultLocale;
+  }
   try {
     const savedLocale = window.localStorage.getItem(languageStorageKey);
-    const locales = ['support', 'help'].includes(document.body.dataset.pageKey)
-      ? [...supportedLocales, 'ru', 'pt-BR'] : supportedLocales;
+    const locales = pageKey === 'privacy' ? ['es', 'en'] : supportedLocales;
     return locales.includes(savedLocale) ? savedLocale : defaultLocale;
   } catch {
     return defaultLocale;
@@ -83,15 +86,19 @@ function initNavbarScroll() {
   }
 }
 
-function initLocaleToggle(mount) {
+function initLocaleToggle(mount, pageKey) {
+  document.querySelectorAll('[data-locale-link]').forEach(link => {
+    link.addEventListener('click', () => {
+      try { window.localStorage.setItem(languageStorageKey, link.dataset.localeLink); } catch {}
+    });
+  });
   const localeButtons = document.querySelectorAll('[data-locale-target]');
 
   localeButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const nextLocale = button.getAttribute('data-locale-target');
 
-      const locales = ['support', 'help'].includes(document.body.dataset.pageKey)
-        ? [...supportedLocales, 'ru', 'pt-BR'] : supportedLocales;
+      const locales = pageKey === 'privacy' ? ['es', 'en'] : supportedLocales;
       if (!locales.includes(nextLocale)) {
         return;
       }
@@ -150,7 +157,7 @@ export function mountPage({ pageKey, render }) {
     return;
   }
 
-  let currentLocale = getInitialLocale();
+  let currentLocale = getInitialLocale(pageKey);
 
   const mount = (nextLocale = currentLocale) => {
     currentLocale = nextLocale;
@@ -159,7 +166,7 @@ export function mountPage({ pageKey, render }) {
     app.innerHTML = render(content);
     syncSeo(pageKey, content);
     initNavbarScroll();
-    initLocaleToggle(mount);
+    initLocaleToggle(mount, pageKey);
     initMobileMenu();
   };
 

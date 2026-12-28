@@ -253,7 +253,7 @@ function renderLanguages(content) {
               (item) => `
                 <article class="info-card">
                   <span class="signal-chip">${item.label}</span>
-                  <p class="mt-5 text-sm leading-7 text-on-surface-variant">${item.body}</p>
+                  ${item.body ? `<p class="mt-5 text-sm leading-7 text-on-surface-variant">${item.body}</p>` : ''}
                 </article>
               `,
             )
@@ -285,7 +285,7 @@ function renderCommunity(content) {
     <section id="reviews" class="scroll-mt-28 py-16 sm:py-20">
       <div class="section-shell">
         <div class="release-note">
-          <span class="eyebrow">1.4.0</span>
+          <span class="eyebrow">1.5.1 · Android</span>
           <h2 class="section-title">${update.title}</h2>
           <p class="section-copy mt-4">${update.body}</p>
         </div>
@@ -296,6 +296,22 @@ function renderCommunity(content) {
         <div class="grid gap-5 md:grid-cols-3">
           ${community.items.map(item => `<figure class="info-card review-card"><blockquote>“${item.quote}”</blockquote><figcaption class="mt-5 text-sm text-on-surface-variant">${item.author} · <a class="review-source" href="${item.url}" target="_blank" rel="noreferrer">${item.store}</a></figcaption></figure>`).join('')}
         </div>
+      </div>
+    </section>`;
+}
+
+function renderFaq(content) {
+  const { faq } = content.page;
+  return `
+    <section id="faq" class="section-shell pb-24">
+      <h2 class="section-title">${faq.title}</h2>
+      <div class="mt-6 space-y-3">
+        ${faq.items.map(([question, answer]) => `
+          <details class="info-card">
+            <summary class="cursor-pointer text-lg font-bold text-on-surface">${question}</summary>
+            <p class="mt-3 text-on-surface-variant">${answer}</p>
+          </details>
+        `).join('')}
       </div>
     </section>`;
 }
@@ -311,6 +327,7 @@ export function renderLandingPage(content) {
       ${renderPlatforms(content)}
       ${renderScreenshots(content)}
       ${renderLanguages(content)}
+      ${renderFaq(content)}
       ${renderLegal(content)}
     </main>
     ${renderFooter(content)}

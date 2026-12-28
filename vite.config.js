@@ -7,6 +7,8 @@ import {
   getPageSeo,
   getPageStructuredData,
   getStaticLocale,
+  homeUrl,
+  supportedLocales,
   siteConfig,
 } from './src/config/site.js';
 import { renderLandingPage } from './src/components/LandingPage.js';
@@ -26,12 +28,11 @@ function getPageKeyFromContext(context) {
   return 'home';
 }
 
-function buildMetaTokens(pageKey) {
-  const locale = getStaticLocale(pageKey);
+function buildMetaTokens(pageKey, locale) {
   const seo = getPageSeo(pageKey, locale);
   const structuredData = JSON.stringify(getPageStructuredData(pageKey, locale), null, 2);
   const ogImage = new URL(seo.ogImagePath, seo.siteUrl).toString();
-  const ogLocale = locale === 'es' ? 'es_MX' : 'en_US';
+  const ogLocale = ({ es: 'es_MX', en: 'en_US', ru: 'ru_RU', 'pt-BR': 'pt_BR' })[locale];
 
   return {
     '%PAGE_TITLE%': seo.title,
@@ -44,11 +45,14 @@ function buildMetaTokens(pageKey) {
     '%PAGE_LOCALE%': ogLocale,
     '%TWITTER_CARD%': seo.twitterCard,
     '%STRUCTURED_DATA%': structuredData,
+    '%ALTERNATE_LINKS%': pageKey === 'home'
+      ? [...supportedLocales.map(lang => `<link rel="alternate" hreflang="${lang}" href="${homeUrl(lang)}" />`),
+        `<link rel="alternate" hreflang="x-default" href="${homeUrl()}" />`].join('\n    ')
+      : '',
   };
 }
 
-function renderStaticPage(pageKey) {
-  const locale = getStaticLocale(pageKey);
+function renderStaticPage(pageKey, locale) {
   const content = getPageContent(pageKey, locale);
 
   if (pageKey === 'support' || pageKey === 'help') return renderSupportPage(content);
@@ -61,9 +65,11 @@ function buildRobotsTxt() {
 
 function buildSitemapXml() {
   const pages = ['home', 'privacy', 'support', 'help'];
-  const urls = pages
-    .map((pageKey) => {
-      const seo = getPageSeo(pageKey, getStaticLocale(pageKey));
+  const urls = [
+    ...supportedLocales.map(locale => ({ pageKey: 'home', locale })),
+    ...pages.filter(pageKey => pageKey !== 'home').map(pageKey => ({ pageKey, locale: getStaticLocale(pageKey) })),
+  ].map(({ pageKey, locale }) => {
+      const seo = getPageSeo(pageKey, locale);
       const changefreq = pageKey === 'home' ? 'weekly' : 'monthly';
       const priority = pageKey === 'home' ? '1.0' : '0.6';
 
@@ -80,6 +86,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        english: resolve(__dirname, 'en/index.html'),
+        russian: resolve(__dirname, 'ru/index.html'),
+        portuguese: resolve(__dirname, 'pt-br/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
         support: resolve(__dirname, 'soporte/index.html'),
         help: resolve(__dirname, 'apoyo/index.html'),
@@ -91,9 +100,14 @@ export default defineConfig({
       name: 'aphidex-static-pages',
       transformIndexHtml(html, context) {
         const pageKey = getPageKeyFromContext(context);
+        const filename = context?.filename?.replaceAll('\\', '/') ?? '';
+        const locale = filename.endsWith('/en/index.html') ? 'en'
+          : filename.endsWith('/ru/index.html') ? 'ru'
+          : filename.endsWith('/pt-br/index.html') ? 'pt-BR'
+          : getStaticLocale(pageKey);
         const tokens = {
-          ...buildMetaTokens(pageKey),
-          '%PAGE_CONTENT%': renderStaticPage(pageKey),
+          ...buildMetaTokens(pageKey, locale),
+          '%PAGE_CONTENT%': renderStaticPage(pageKey, locale),
         };
 
         return Object.entries(tokens).reduce(

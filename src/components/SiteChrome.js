@@ -27,8 +27,16 @@ export function renderNavbar(content) {
     'rounded-2xl border border-outline-variant/25 bg-surface-container-low/55 px-4 py-3 text-base font-semibold tracking-tight text-on-surface transition hover:border-primary-container/35 hover:bg-surface-container',
   );
   const localeButtons = content.supportedLocales
-    .map(
-      (item) => `
+    .map((item) => content.pageKey === 'home' ? `
+        <a
+          class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] ${item === content.locale ? 'bg-primary-container text-on-primary-container' : 'text-on-surface/62 hover:text-on-surface'}"
+          href="${content.paths.localeHrefs[item]}"
+          data-locale-link="${item}"
+          hreflang="${item}"
+          lang="${item}"
+          ${item === content.locale ? 'aria-current="page"' : ''}
+        >${content.ui.localeLabels[item]}</a>
+      ` : `
         <button
           class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors ${
             item === content.locale
@@ -41,8 +49,7 @@ export function renderNavbar(content) {
         >
           ${content.ui.localeLabels[item]}
         </button>
-      `,
-    )
+      `)
     .join('');
 
   return `
